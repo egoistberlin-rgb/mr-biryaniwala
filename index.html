@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr. Biriyaniwala</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#f5e8d0;font-family:Georgia,serif;overflow-x:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 35px;position:fixed;width:100%;background:rgba(0,0,0,.85);z-index:20;backdrop-filter:blur(10px)}
+nav a{color:#f5e8d0;text-decoration:none;margin:0 12px;font-size:12px;letter-spacing:1px}
+.logo{letter-spacing:2px;font-weight:bold}
+.cartBtn{cursor:pointer;background:#f5e8d0;color:#000;padding:8px 16px;border-radius:30px;font-weight:bold}
+
+.dish{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:110px 25px 60px}
+.dish:nth-child(even){background:#120d0a}
+.num{color:#e8a33d;font-size:42px;font-style:italic}
+.num small{font-size:14px;color:#888}
+.dish h2{font-size:38px;font-weight:400;line-height:1.1}
+.dish h2 span{color:#e8a33d;font-style:italic}
+.dish p{color:#aaa;max-width:420px;margin:14px auto;line-height:1.6;font-size:14px}
+.price{font-size:20px}
+.dish img{width:430px;max-width:92%;height:310px;object-fit:cover;border-radius:50%;margin:22px 0;box-shadow:0 0 90px rgba(232,163,61,.35)}
+.big{font-size:115px;line-height:.9;font-weight:bold;letter-spacing:-2px}
+button{background:#f5e8d0;color:#000;padding:12px 26px;border-radius:30px;border:none;font-weight:bold;cursor:pointer;margin-top:16px}
+.scroll{color:#666;font-size:11px;letter-spacing:2px;margin-top:28px}
+
+.section{padding:110px 40px;text-align:center;background:#0f0b08}
+.section small{color:#e8a33d;letter-spacing:3px}
+.section h2{font-size:56px;font-weight:400;margin:15px 0;line-height:1.05}
+.section h2 span{color:#e8a33d;font-style:italic}
+.section p{color:#aaa;max-width:550px;margin:auto;line-height:1.7}
+.spices{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:35px}
+.spices span{border:1px solid #444;padding:10px 18px;border-radius:30px;font-size:13px}
+.fire{font-size:90px;color:#e8a33d;font-style:italic}
+
+.menu{padding:110px 40px;background:#0a0a0a}
+.menu h2{text-align:center;font-size:52px;font-weight:400}
+.menu h2 span{color:#e8a33d;font-style:italic}
+.grid{max-width:900px;margin:40px auto;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.item{display:flex;justify-content:space-between;border-bottom:1px dashed #333;padding:16px 5px;cursor:pointer}
+.item:hover{color:#e8a33d}
+.item small{display:block;color:#888;margin-top:4px}
+
+footer{text-align:center;padding:60px 20px;color:#777;border-top:1px solid #222}
+footer b{color:#f5e8d0;font-size:28px;letter-spacing:3px}
+
+/* CART DRAWER */
+.drawer{position:fixed;right:-380px;top:0;width:360px;max-width:90%;height:100%;background:#16110d;z-index:50;padding:25px;transition:.3s;box-shadow:-10px 0 40px #000}
+.drawer.open{right:0}
+.drawer h3{font-size:26px;margin-bottom:20px}
+.cartItem{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #333;font-size:14px}
+.total{display:flex;justify-content:space-between;font-size:20px;margin:25px 0;font-weight:bold}
+.close{float:right;cursor:pointer;font-size:22px}
+
+@media(max-width:700px){.big{font-size:62px}.section h2,.menu h2{font-size:38px}.grid{grid-template-columns:1fr}nav a{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Mr. BIRIYANIWALA</div>
+  <div><a href="#dum">THE DUM</a><a href="#spices">SPICES</a><a href="#menu">MENU</a><a href="#tandoor">TANDOOR</a></div>
+  <div class="cartBtn" onclick="toggleCart()">🛒 <span id="cartCount">0</span></div>
+</nav>
+
+<div id="dishes"></div>
+
+<section class="section" id="dum">
+  <small>THE METHOD</small>
+  <h2>Dum <span>Pukht.</span></h2>
+  <p>Handi ko aate se seal karke 90 minute dheemi aanch pe rakha jata hai. Bhaap andar hi rehti hai, isiliye har daana khushboo se bhara hota hai.</p>
+</section>
+
+<section class="section" id="spices" style="background:#0a0a0a">
+  <small>THE SPICES</small>
+  <h2>Eleven spices.<br><span>Toasted every morning.</span></h2>
+  <p>Packet wala masala nahi. Roz subah khade masale bhune aur peese jate hai.</p>
+  <div class="spices">
+    <span>Saffron</span><span>Green Cardamom</span><span>Black Cardamom</span><span>Clove</span><span>Cinnamon</span><span>Bay Leaf</span><span>Star Anise</span><span>Mace</span><span>Nutmeg</span><span>Shah Jeera</span><span>Kashmiri Chilli</span>
+  </div>
+</section>
+
+<section class="section" id="tandoor">
+  <small>THE TANDOOR</small>
+  <div class="fire">480°C</div>
+  <h2>Fire does<br><span>the talking.</span></h2>
+  <p>Clay oven, charcoal fire. Naan 40 second me phoolta hai, tikka kinaro se jalta hai, andar se juicy rehta hai.</p>
+</section>
+
+<section class="menu" id="menu">
+  <h2>Made for the<br><span>whole table.</span></h2>
+  <p style="text-align:center;color:#aaa;margin-top:10px">Kisi bhi item pe click kar, cart me add ho jayega</p>
+  <div class="grid" id="menuGrid"></div>
+</section>
+
+<footer>
+  <b>Mr. BIRIYANIWALA</b>
+  <p style="margin-top:12px">Dum Pukht • Eleven Spices • 480°C Tandoor</p>
+  <p>Open Daily 11 AM - 11 PM</p>
+</footer>
+
+<div class="drawer" id="drawer">
+  <span class="close" onclick="toggleCart()">✕</span>
+  <h3>Your Order 🛒</h3>
+  <div id="cartItems"><p style="color:#888">Cart khaali hai. Kuch tasty add karo.</p></div>
+  <div class="total"><span>Total</span><span id="total">$0.00</span></div>
+  <button style="width:100%" onclick="checkout()">Place Order →</button>
+</div>
+
+<script>
+const dishes=[
+["01","Chicken Dum","Biryani","Bone-in chicken and saffron basmati, sealed under dough and slow-cooked for ninety minutes.",21.90,"Biriyani","https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=900"],
+["02","Butter","Chicken","Tandoor-charred chicken folded into a velvet tomato-makhani, finished with white butter.",22.90,"Makhani","https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=900"],
+["03","Tandoori","Chicken","Twelve-hour marinade, Kashmiri chilli, charcoal fire. Charred at the edges, juicy to the bone.",19.50,"Tandoori","https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=900"],
+["04","Lamb Seekh","Kebab","Hand-minced lamb, green chilli, ginger, garam masala. Rolled on iron skewers, finished over coals.",18.50,"Seekh","https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=900"],
+["05","Paneer","Tikka","Smoked cottage cheese, capsicum and onion, charred in the clay oven. Mint chutney on the side.",17.50,"Tikka","https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=900"],
+["06","Dal","Makhani","Black dal simmered overnight, churned with butter and cream till it turns to silk.",17.90,"Dal","https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=900"],
+["07","Garlic Butter","Naan","Pillow-soft, blistered in the tandoor, brushed with garlic butter and coriander.",5.50,"Naan","https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=900"],
+["08","Mango","Lassi","Alphonso mango, thick curd, a whisper of cardamom. The cool end to a fiery meal.",7.50,"Lassi","https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=900"]
+];
+
+let cart=[];
+const box=document.getElementById('dishes');
+const menu=document.getElementById('menuGrid');
+
+dishes.forEach(d=>{
+  box.innerHTML+=`
+  <section class="dish">
+    <div class="num">${d[0]} <small>/ 08</small></div>
+    <h2>${d[1]}<br><span>${d[2]}</span></h2>
+    <p>${d[3]}</p><div class="price">$${d[4].toFixed(2)}</div>
+    <img src="${d[6]}"><div class="big">${d[5]}</div>
+    <button onclick="addToCart('${d[1]} ${d[2]}',${d[4]})">ON THE MENU +</button>
+    <div class="scroll">SCROLL TO SERVE THE NEXT DISH ↓</div>
+  </section>`;
+  menu.innerHTML+=`
+  <div class="item" onclick="addToCart('${d[1]} ${d[2]}',${d[4]})">
+    <div>${d[1]} ${d[2]}<small>${d[3].slice(0,45)}...</small></div>
+    <b>$${d[4].toFixed(2)} +</b>
+  </div>`;
+});
+
+function addToCart(name,price){ cart.push({name,price}); renderCart(); }
+function renderCart(){
+  document.getElementById('cartCount').innerText=cart.length;
+  let total=cart.reduce((s,i)=>s+i.price,0);
+  document.getElementById('total').innerText="$"+total.toFixed(2);
+  document.getElementById('cartItems').innerHTML = cart.length ?
+    cart.map((i,idx)=>`<div class="cartItem"><span>${i.name}</span><span>$${i.price.toFixed(2)} <b style="color:red;cursor:pointer" onclick="removeItem(${idx})">✕</b></span></div>`).join('')
+    : '<p style="color:#888">Cart khaali hai. Kuch tasty add karo.</p>';
+}
+function removeItem(i){ cart.splice(i,1); renderCart(); }
+function toggleCart(){ document.getElementById('drawer').classList.toggle('open'); }
+function checkout(){
+  if(!cart.length) return alert("Pehle kuch add karo bhai 😅");
+  alert("Order place ho gaya! 🎉 Total: "+document.getElementById('total').innerText);
+  cart=[]; renderCart(); toggleCart();
+}
+</script>
+</body>
+</html>
